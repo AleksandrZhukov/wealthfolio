@@ -6,6 +6,15 @@ and this project adheres to
 
 ## [Unreleased]
 
+### Added
+
+- `spending.getSettings()`: Spending's settings, including its accounts and
+  excluded categories (`spending.getSettings`).
+- `spending.updateSettings(update)`: turn Spending on or off and set its
+  accounts and excluded categories (`spending-settings.updateSettings`, high
+  risk, in the new Spending Settings category). `accountIds` replaces the whole
+  list, so read it with `getSettings()` first and merge.
+
 ### Changed
 
 - Saving an activity or a holdings snapshot no longer changes how a stored asset
