@@ -37,6 +37,9 @@ vi.mock("@/adapters", () => ({
   listenAddonRedirect: async () => async () => {},
   logger: { error: vi.fn() },
 }));
+vi.mock("@/context/auth-context", () => ({
+  useAuth: () => ({ logout: vi.fn(), requiresAuth: false }),
+}));
 vi.mock("@tauri-apps/api/event", () => ({
   listen: vi.fn(async (_event: string, callback: () => void) => {
     if (_event === "profile-session-changed") mocks.changed = callback;
