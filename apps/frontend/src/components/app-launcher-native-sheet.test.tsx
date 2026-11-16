@@ -55,7 +55,7 @@ vi.mock("@/hooks/use-calculate-portfolio", () => ({
 }));
 vi.mock("@/pages/layouts/navigation/app-navigation", () => ({
   useNavigation: () => ({
-    primary: [{ title: "Dashboard", href: "/dashboard", icon: <svg data-icon="dashboard" /> }],
+    allPrimary: [{ title: "Dashboard", href: "/dashboard", icon: <svg data-icon="dashboard" /> }],
   }),
 }));
 vi.mock("@/pages/layouts/navigation/navigation-mode-context", () => ({

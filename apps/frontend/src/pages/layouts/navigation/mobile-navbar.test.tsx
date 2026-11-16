@@ -51,14 +51,17 @@ const link = (title: string, href: string) => ({
   href,
   icon: <svg data-icon={href.slice(1)} />,
 });
+const primary = [
+  link("Dashboard", "/dashboard"),
+  link("Insights", "/insights"),
+  link("Holdings", "/holdings"),
+  link("Activities", "/activities"),
+  link("Goals", "/goals"),
+];
 const navigation: NavigationProps = {
-  primary: [
-    link("Dashboard", "/dashboard"),
-    link("Insights", "/insights"),
-    link("Holdings", "/holdings"),
-    link("Activities", "/activities"),
-    link("Goals", "/goals"),
-  ],
+  primary,
+  allPrimary: primary,
+  showConnect: true,
   secondary: [link("Settings", "/settings")],
   addonMenuItems: [link("Swingfolio", "/addons/swingfolio")],
 };

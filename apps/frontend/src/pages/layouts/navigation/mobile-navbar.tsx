@@ -204,11 +204,15 @@ export function MobileNavBar({ navigation, onNativeTabBarHeightChange }: MobileN
   const standardMenuItems: NavLink[] = [
     ...primaryItems.slice(visiblePrimaryCount),
     ...secondaryItems,
-    {
-      title: t("common:connect"),
-      href: CONNECT_HREF,
-      icon: <SyncStatusIcon status={syncStatus} className="size-6" />,
-    },
+    ...(navigation.showConnect
+      ? [
+          {
+            title: t("common:connect"),
+            href: CONNECT_HREF,
+            icon: <SyncStatusIcon status={syncStatus} className="size-6" />,
+          },
+        ]
+      : []),
   ];
   const moreItems = [...standardMenuItems, ...addonItems];
   const hasMenu = moreItems.length > 0;

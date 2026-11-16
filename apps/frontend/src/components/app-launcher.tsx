@@ -428,7 +428,7 @@ export function AppLauncher({ isPhoneLayout = false }: AppLauncherProps) {
     ];
 
     const navItems = [
-      ...(navigation.primary ?? []),
+      ...navigation.allPrimary,
       ...(navigation.secondary ?? []),
       ...(navigation.addons ?? []),
     ] as LauncherActionItem[];
