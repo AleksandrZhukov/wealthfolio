@@ -1,9 +1,9 @@
 # Wealthfolio fork (`extended` branch)
 
-This branch is upstream Wealthfolio at a release tag plus a few patches. It is a
-drop-in replacement for the official Docker image. It adds no database
-migrations, so you can switch from upstream to this image and back on the same
-data.
+This branch is upstream Wealthfolio `main` plus a few patches. It is a drop-in
+replacement for the official Docker image. It adds no database migrations of its
+own, but upstream `main` can carry ones that no release has yet. Before you go
+back to an official image, restore the backup made before the switch.
 
 ## Install
 
@@ -14,7 +14,7 @@ change only the image:
 ```yaml
 services:
   wealthfolio:
-    image: ghcr.io/aleksandrzhukov/wealthfolio:latest # or a fixed tag, e.g. 3.13.1-ws45
+    image: ghcr.io/aleksandrzhukov/wealthfolio:latest # or a fixed tag, e.g. 3.14.1-ws46
     init: true # the server is PID 1 and ignores SIGTERM; without this every restart waits 10 s
 ```
 
@@ -47,7 +47,7 @@ Patches that upstream merges are dropped from this branch on the next rebase.
 
 ## Building
 
-Pushing a tag like `3.13.1-ws45` runs
+Pushing a tag like `3.14.1-ws46` runs
 [.github/workflows/fork-docker.yml](.github/workflows/fork-docker.yml), which
 builds both architectures, runs the encryption smoke test and publishes to GHCR.
 To build locally: `docker build -t wealthfolio .`.
